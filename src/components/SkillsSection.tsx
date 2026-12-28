@@ -22,7 +22,7 @@ export function SkillsSection() {
               </span>
             </h2>
           </div>
-          <p className="section-intro">6 个独立开发与开源产品、2 座持续更新的知识库。把工作流里的高频痛点，用确定性的工程逻辑封装成可复用工具。</p>
+          <p className="section-intro">{products.length} 个独立开发与开源产品、2 座持续更新的知识库。把工作流里的高频痛点，用确定性的工程逻辑封装成可复用工具。</p>
         </div>
 
         <div className="product-grid" aria-label="独立开发与开源产品矩阵">

@@ -75,10 +75,10 @@ export const portfolio = {
       category: "开源 / 独立开发",
       title: "开源产品矩阵",
       description:
-        "5 个独立开发的开源工具：Doc2Exam、Skill 指北、Emoji Clip、报价沙盘、模拟面试。",
-      metricValue: "5",
+        "6 个独立开发的开源工具：Dawson 题印、Skill 指北、Skill 深度体检工作台、Emoji Clip、报价沙盘、模拟面试。",
+      metricValue: "6",
       metricSuffix: "项",
-      metricLabel: "5 项",
+      metricLabel: "6 项",
       href: "https://github.com/dawsondx",
     },
     {
@@ -162,8 +162,8 @@ export const portfolio = {
     { title: "定制设计", detail: "PPT / 海报 · 变现 ¥1 万+ · 教育 / 互联网 / 传统企业" },
     { title: "AI 实践", detail: "智能体 / 番茄钟 / 浏览器扩展" },
     { title: "年度陪伴群", detail: "59 元/年 · 即日起 — 2027.12.31" },
-    { title: "企业级交付", detail: "Doc2Exam / 报价沙盘 / 测评报告自动化" },
-    { title: "开源矩阵", detail: "Skill Compass / Emoji Clip / Doc2Exam" },
+    { title: "企业级交付", detail: "Dawson 题印（dawson-doc2exam） / 报价沙盘 / 测评报告自动化" },
+    { title: "开源矩阵", detail: "dawson-skills-radar / dawson-skill-checkup / dawson-doc2exam" },
   ],
 } as const;
 
@@ -208,9 +208,9 @@ export const enterpriseCases = [
     no: "01",
     name: "非标制度文档转标准化题库系统",
     description:
-      "Doc2Exam：考点抽取、程序级 SourceBlock 防幻觉溯源、固定槽位与选项平衡、人工全量复核门禁，一键生成题目版与答案解析版双 Word。",
+      "Dawson 题印（dawson-doc2exam）：考点抽取、程序级 SourceBlock 防幻觉溯源、固定槽位与选项平衡、人工全量复核门禁，一键生成题目版与答案解析版双 Word。",
     tags: ["SSE 断点续传", "Idempotency-Key 幂等", "BYOK 数据不出本地"],
-    link: { label: "查看源码", href: "https://github.com/dawsondx/Doc2Exam" },
+    link: { label: "查看源码", href: "https://github.com/dawsondx/dawson-doc2exam" },
   },
   {
     id: "bid-sandbox",
@@ -251,24 +251,25 @@ export const products = [
     id: "doc2exam",
     no: "02",
     category: "企业内训 / 标准化出题",
-    name: "AI 出题精灵 Doc2Exam",
-    description: "把非标制度文档变成「AI 初稿 + 人工复核」的标准化题库系统。",
+    name: "dawson-doc2exam · AI 出题精灵",
+    description: "Dawson 题印：把非标制度文档变成「AI 初稿 + 人工复核」的标准化题库系统。",
     highlights: [
       "SourceBlock 锁定原文出处，杜绝伪造页码；两阶段抽取去重与二分匹配配平",
       "统一状态机 + SSE / Last-Event-ID + Idempotency-Key，支持断点续传与崩溃恢复",
-      "题目版 / 答案解析版双 Word 校验导出，支持 BYOK 纯前端直连与桌面自托管",
+      "题目版 / 答案解析版双 Word 校验导出，支持 BYOK 纯前端直连、免 Key 模拟体验与桌面自托管",
     ],
     tech: "Python 3.14 · FastAPI · SQLAlchemy 2.0 · React 19 · TS 6 · Vite 8 · Tailwind CSS 4",
     links: [
       { label: "在线体验", href: "https://doc2exam.dawsondx.top/" },
-      { label: "查看源码", href: "https://github.com/dawsondx/Doc2Exam" },
+      { label: "免 Key 体验", href: "https://doc2exam.dawsondx.top/demo/" },
+      { label: "查看源码", href: "https://github.com/dawsondx/dawson-doc2exam" },
     ],
   },
   {
-    id: "skill-compass",
+    id: "dawson-skills-radar",
     no: "03",
     category: "Agent Skills 导航库",
-    name: "Skill 指北",
+    name: "dawson-skills-radar · Skill 指北",
     description: "为 AI Agent 开发者与高阶玩家整理的开源 Skills 精选导航库。",
     highlights: [
       "精选 294 个开源 Skills，按 11 大产物分类，一键复制 npx skills add 指令",
@@ -278,12 +279,29 @@ export const products = [
     tech: "Vanilla JS · HTML5 · CSS3 · Node.js 构建预渲染 · 零运行时依赖",
     links: [
       { label: "在线体验", href: "https://skills.dawsondx.top/" },
-      { label: "查看源码", href: "https://github.com/dawsondx/skill-compass" },
+      { label: "查看源码", href: "https://github.com/dawsondx/dawson-skills-radar" },
+    ],
+  },
+  {
+    id: "dawson-skill-checkup",
+    no: "04",
+    category: "Agent Skill 体检与瘦身",
+    name: "dawson-skill-checkup · Skill 深度体检工作台",
+    description: "跨工具扫描隐藏关闭配置与真实调用频次，生成离线交互 HTML 体检工作台并交回 AI 自动瘦身。",
+    highlights: [
+      "覆盖 Claude Code、Codex、Cursor、Antigravity、Trae、Kiro、Skillshare 等 7 类环境",
+      "提供百分制健康分仪表、重复膨胀诊断、异常关闭排查与衣柜暂存唤醒",
+      "勾选去留后一键复制自然语言指令，交回 AI 自动完成备份、瘦身与验收",
+    ],
+    tech: "离线交互 HTML · 零外部依赖 · 跨 7 类 Agent 工具诊断",
+    links: [
+      { label: "查看源码", href: "https://github.com/dawsondx/dawson-skill-checkup" },
+      { label: "快速开始", href: "https://github.com/dawsondx/dawson-skill-checkup#快速开始" },
     ],
   },
   {
     id: "bid-sandbox",
-    no: "04",
+    no: "05",
     category: "招投标 / 报价决策",
     name: "投标价格优势判断器 Pro v6.6",
     description: "工程与运维招投标阶段的报价得分测算与敏感性博弈沙盘。",
@@ -297,7 +315,7 @@ export const products = [
   },
   {
     id: "emoji-clip",
-    no: "05",
+    no: "06",
     category: "新媒体 / 本地图像处理",
     name: "Emoji Clip",
     description: "表情包制作一站搞定的免费在线素材处理工具集。",
@@ -311,7 +329,7 @@ export const products = [
   },
   {
     id: "auto-interview",
-    no: "06",
+    no: "07",
     category: "求职 / 招聘评估",
     name: "全自动模拟面试系统",
     description: "面向求职打磨与企业招聘评估的多角色 AI 协同面试系统。",
