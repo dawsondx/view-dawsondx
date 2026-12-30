@@ -1,10 +1,13 @@
+import "@/app/styles/atmosphere.css";
 import { enterpriseCases, services } from "@/data/personal";
+import { NightEmbers } from "./common/NightEmbers";
 import { ActionLink, Eyebrow } from "./common/Studio";
 
 export function ServicesSequence() {
   return (
     <section className="night services" id="services" aria-labelledby="services-title">
       <div className="services-glow" aria-hidden="true" />
+      <NightEmbers />
       <div className="wrap services-reveal">
         <Eyebrow>05 &nbsp; / &nbsp; WORK WITH ME</Eyebrow>
         <h2 id="services-title">

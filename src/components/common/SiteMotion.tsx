@@ -77,7 +77,7 @@ export function SiteMotion() {
           if (edge1) {
             peel.fromTo(
               edge1,
-              { opacity: 0, y: 0, scaleX: 0.98 },
+              { opacity: 0.45, y: 3, scaleX: 0.98 },
               { opacity: 0.92, y: compact ? -4 : -14, scaleX: compact ? 0.928 : 0.922 },
               0,
             );
@@ -103,16 +103,57 @@ export function SiteMotion() {
           }
         }
 
+        // Ink-reveal the 04 teaching quote clause by clause as it enters the reading zone.
+        const quote = document.querySelector<HTMLElement>(".bio blockquote");
+        const inkSegments = quote
+          ? gsap.utils.toArray<HTMLElement>(".ink-segment", quote)
+          : [];
+        if (quote && inkSegments.length > 0) {
+          const accentSegment = quote.querySelector<HTMLElement>(".ink-accent");
+          const copperColor =
+            getComputedStyle(document.documentElement).getPropertyValue("--copper").trim() ||
+            "#87451e";
+          const baseTextColor = getComputedStyle(quote).color || "#19302d";
+
+          const inkReveal = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: quote,
+              start: compact ? "top 88%" : "top 84%",
+              end: compact ? "bottom 56%" : "bottom 52%",
+              scrub: true,
+            },
+          });
+
+          inkReveal.fromTo(
+            inkSegments,
+            { opacity: 0.42 },
+            { opacity: 1, duration: 0.55, stagger: 0.28 },
+            0,
+          );
+
+          if (accentSegment) {
+            const accentStart = Math.max(0, (inkSegments.length - 1) * 0.28);
+            inkReveal.fromTo(
+              accentSegment,
+              { color: baseTextColor },
+              { color: copperColor, duration: 0.55 },
+              accentStart,
+            );
+          }
+        }
+
         gsap.utils
           .toArray<HTMLElement>(".story, .projects article, .bottom, .bio blockquote, .case-study")
           .forEach((el) => {
-            const index = el.matches("article")
+            const isProjectCard = el.matches("article");
+            const index = isProjectCard
               ? Array.from(document.querySelectorAll(".projects article")).indexOf(el)
               : 0;
             gsap.from(el, {
-              y: 30,
-              duration: 0.85,
-              delay: compact ? 0 : index * 0.11,
+              y: isProjectCard ? 16 : 30,
+              duration: isProjectCard ? 0.68 : 0.85,
+              delay: compact ? 0 : index * 0.055,
               ease: "power3.out",
               clearProps: "transform",
               scrollTrigger: { trigger: el, start: "top 98%", once: true },
