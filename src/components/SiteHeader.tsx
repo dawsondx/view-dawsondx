@@ -45,6 +45,13 @@ export function SiteHeader() {
       }}
     >
       <Logo />
+      <nav id="site-menu" aria-label="主导航" className={open ? "open" : undefined}>
+        {sections.map(([href, label]) => (
+          <a key={href} href={href}>
+            {label}
+          </a>
+        ))}
+      </nav>
       <a className="talk" href="#contact">
         聊聊合作 <Arrow />
       </a>
@@ -60,13 +67,6 @@ export function SiteHeader() {
         <span />
         <span />
       </button>
-      <nav id="site-menu" aria-label="主导航" className={open ? "open" : undefined}>
-        {sections.map(([href, label]) => (
-          <a key={href} href={href}>
-            {label}
-          </a>
-        ))}
-      </nav>
     </header>
   );
 }

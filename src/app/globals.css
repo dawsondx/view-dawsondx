@@ -23,12 +23,6 @@
   background: #082626;
   border-radius: 28%;
 }
-.talk {
-  order: 1;
-}
-.menu {
-  order: 2;
-}
 details > summary,
 button {
   cursor: pointer;
@@ -96,9 +90,33 @@ a {
 }
 a:focus-visible,
 summary:focus-visible,
-button:focus-visible {
-  outline: 3px solid #d4831e;
-  outline-offset: 6px;
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b85d16;
+  outline-offset: 3px;
+}
+summary:focus-visible {
+  outline-offset: 2px;
+}
+.skip-link:focus-visible,
+.sample input:focus-visible {
+  outline-offset: -3px;
+}
+.workart:focus-visible {
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+:is(.hero, .night) :is(a, summary, button):focus-visible {
+  outline-color: var(--cream);
+}
+.hero .cta:focus-visible,
+.night .copy:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #092321;
+}
+.hero .cta:focus-visible {
+  box-shadow: 0 0 0 3px #051514;
 }
 .arrow {
   width: 1.07em;
@@ -337,8 +355,23 @@ h1 i {
   transform: rotate(135deg);
 }
 .paper {
+  position: relative;
+  isolation: isolate;
   background: var(--paper);
   color: var(--text);
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.032;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85 0.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  background-repeat: repeat;
 }
 .works {
   padding: clamp(86px, 8vw, 152px) 0;
@@ -449,7 +482,7 @@ article {
 }
 .workname span {
   font-size: 14px;
-  color: #6e675f;
+  color: var(--muted);
 }
 h3 {
   font-size: clamp(26px, 2.15vw, 44px);
@@ -459,7 +492,7 @@ h3 {
 article p,
 .bottom p {
   font-weight: 400;
-  color: #445351;
+  color: var(--muted);
   line-height: 1.88;
 }
 .worklinks {
@@ -469,7 +502,7 @@ article p,
 }
 .source {
   font-size: 15px;
-  color: #536562;
+  color: var(--muted);
   padding-bottom: 4px;
 }
 
@@ -482,7 +515,7 @@ article p,
 }
 #office {
   grid-template-columns: 1fr 1.16fr;
-  border-top: 1px solid #ffffff38;
+  border-top: 1px solid var(--hairline);
 }
 #office .lesson {
   order: 2;
@@ -503,7 +536,7 @@ article p,
 }
 .story p {
   font-size: clamp(17px, 1.28vw, 21px);
-  color: #dddcd2;
+  color: var(--muted);
   font-weight: 400;
   line-height: 1.94;
 }
@@ -531,8 +564,10 @@ article p,
   width: clamp(117px, 9.2vw, 155px);
   aspect-ratio: 1;
   object-fit: contain;
-  background: white;
+  background: #f7f3ea;
   padding: 5px;
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
 }
 figcaption {
   font-size: 14px;
@@ -985,10 +1020,10 @@ details[open] > summary {
 }
 .story details {
   margin-top: 31px;
-  background: var(--paper);
+  background: transparent;
 }
 .story summary {
-  color: var(--gold);
+  color: var(--copper);
   font-size: 16px;
 }
 
@@ -1002,14 +1037,14 @@ details[open] > summary {
 .teaching {
   display: block;
   margin: 0 0 17px;
-  color: #dddcd2;
+  color: var(--muted);
 }
 .teaching:hover b {
-  color: var(--gold);
+  color: var(--copper);
 }
 .teaching b {
   display: block;
-  color: var(--cream);
+  color: var(--text);
   margin-bottom: 2px;
 }
 .projects {
@@ -1017,6 +1052,7 @@ details[open] > summary {
 }
 .projects article > p {
   min-height: 5.64em;
+  text-wrap: pretty;
 }
 .worklinks {
   padding-top: 21px;
@@ -1047,9 +1083,9 @@ details[open] > summary {
   border-top: 0;
 }
 .notes {
-  background: var(--paper);
+  background: transparent;
   font-size: 16px;
-  color: #415450;
+  color: var(--muted);
   padding-bottom: 27px;
   overflow-wrap: anywhere;
   line-height: 1.88;
@@ -1119,7 +1155,7 @@ details[open] > summary {
   grid-template-columns: repeat(2, 1fr);
   gap: 18px 12px;
   font-size: 15px;
-  color: #e1dfd2;
+  color: var(--muted);
 }
 .numbers div {
   display: flex;
@@ -1127,7 +1163,7 @@ details[open] > summary {
 }
 .numbers dd {
   font-size: 26px;
-  color: var(--gold);
+  color: var(--copper);
 }
 .skillset div {
   display: grid;
@@ -1137,7 +1173,7 @@ details[open] > summary {
   font-size: 16px;
 }
 .skillset dd {
-  color: #dddcd2;
+  color: var(--muted);
 }
 .bottom h2 {
   font-size: clamp(31px, 3.85vw, 72px);
@@ -1624,12 +1660,26 @@ details[open] > summary {
   .folio .index {
     padding: 18px 0 21px;
     height: auto;
-    align-items: start;
+    align-items: stretch;
     justify-content: space-between;
-    gap: 4px;
+    gap: 8px;
   }
-  .index a {
+  .folio .index a:not(.scroll) {
     max-width: 36%;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed rgba(135, 69, 30, 0.34);
+  }
+  .folio .index a:not(.scroll):is(:hover, :focus-visible) {
+    border-bottom-color: var(--copper);
+  }
+  .folio .index a:not(.scroll) .arrow {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 3px;
+    vertical-align: -1px;
+    color: var(--copper);
+    opacity: 0.75;
   }
   .index strong {
     font-size: clamp(24px, 6.9vw, 32px);
@@ -1710,7 +1760,7 @@ details[open] > summary {
 .sample-header small,
 .sample-body small {
   font-size: 14px;
-  color: #59574c;
+  color: var(--muted);
 }
 .sample-body {
   display: grid;
@@ -1743,7 +1793,7 @@ details[open] > summary {
   margin-bottom: 15px;
 }
 .sample p {
-  color: #374941;
+  color: var(--muted);
   line-height: 1.9;
 }
 .sample mark {
@@ -1864,30 +1914,41 @@ details[open] > summary {
 /* Printed chapters */
 .chapter,
 .bio {
+  position: relative;
   border-top: 1px solid var(--hairline);
 }
-#office {
-  border-color: var(--hairline);
+.chapter::before,
+.chapter::after,
+.bio::before,
+.bio::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    linear-gradient(var(--copper), var(--copper)) center / 100% 1px no-repeat,
+    linear-gradient(var(--copper), var(--copper)) center / 1px 100% no-repeat;
 }
-.story p,
-.story .teaching,
-.numbers,
-.skillset dd {
-  color: var(--muted);
+.chapter::before,
+.bio::before {
+  left: -4px;
+}
+.chapter::after,
+.bio::after {
+  right: -4px;
 }
 .story details {
   border-color: var(--hairline);
 }
-.story .teaching b,
 .story .link:hover,
 .story summary:hover,
 .story details[open] > summary {
   color: var(--text);
 }
-.story .link,
-.story .teaching:hover b,
-.story summary,
-.numbers dd {
+.story .link {
   color: var(--copper);
 }
 .numbers {
@@ -1936,6 +1997,7 @@ details[open] > summary {
   font-size: 15px;
   line-height: 1.9;
   color: var(--muted);
+  text-wrap: pretty;
 }
 .bio blockquote {
   position: relative;
@@ -1958,6 +2020,22 @@ details[open] > summary {
   }
 }
 @media (max-width: 900px) {
+  .chapter::before,
+  .chapter::after,
+  .bio::before,
+  .bio::after {
+    top: -4px;
+    width: 7px;
+    height: 7px;
+  }
+  .chapter::before,
+  .bio::before {
+    left: -3px;
+  }
+  .chapter::after,
+  .bio::after {
+    right: -3px;
+  }
   .bio blockquote {
     text-align: left;
     font-size: clamp(21px, 5.8vw, 32px);
@@ -2052,6 +2130,13 @@ details[open] > summary {
 }
 .folio-tail:hover {
   color: var(--text);
+}
+.folio-tail:focus-visible {
+  background: var(--text);
+  color: var(--cream);
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  filter: drop-shadow(0 0 2px #fcf6e9) drop-shadow(0 8px 16px rgba(2, 12, 11, 0.34));
 }
 .folio-tail:hover .arrow {
   transform: translateY(3px) rotate(135deg);
@@ -2218,18 +2303,21 @@ footer.night {
   aspect-ratio: 1;
   object-fit: contain;
   margin-bottom: 14px;
-  background: white;
+  background: #f7f3ea;
   padding: clamp(5px, 0.55vw, 9px);
+  border: 1px solid rgba(255, 193, 106, 0.24);
   border-radius: 3px;
+  box-shadow: 0 8px 22px rgba(2, 12, 11, 0.42);
 }
 .connect a:first-child,
 .connect a:is(:hover, :focus-visible) {
   color: var(--gold);
 }
 .connect a:is(:hover, :focus-visible) img {
+  border-color: var(--gold);
   box-shadow:
     0 0 0 2px var(--gold),
-    0 10px 24px #0003;
+    0 12px 26px rgba(2, 12, 11, 0.52);
 }
 @media (prefers-reduced-motion: no-preference) {
   .connect img {
