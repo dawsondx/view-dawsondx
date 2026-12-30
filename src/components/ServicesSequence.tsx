@@ -4,7 +4,8 @@ import { ActionLink, Eyebrow } from "./common/Studio";
 export function ServicesSequence() {
   return (
     <section className="night services" id="services" aria-labelledby="services-title">
-      <div className="wrap">
+      <div className="services-glow" aria-hidden="true" />
+      <div className="wrap services-reveal">
         <Eyebrow>05 &nbsp; / &nbsp; WORK WITH ME</Eyebrow>
         <h2 id="services-title">
           哪件事，你想交给 <i>AI</i>？
