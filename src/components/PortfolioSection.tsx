@@ -1,3 +1,4 @@
+import "@/app/styles/craft-desk.css";
 import { hero, featured, products, contactRows } from "@/data/personal";
 import { SampleDesk } from "./SampleDesk";
 import { ActionLink, Arrow } from "./common/Studio";
@@ -40,6 +41,7 @@ function Feature({ entry, number }: { entry: (typeof featured)[number]; number: 
         target="_blank"
         rel="noreferrer"
         href={action.href}
+        tabIndex={-1}
       >
         <div className={`print cover-${entry.id}`}>
           <svg viewBox="0 0 420 270" aria-hidden="true">
@@ -95,9 +97,6 @@ export function PortfolioSection() {
                 <Arrow />
               </a>
             ))}
-            <a className="scroll" href="#works-title" aria-label="下滑查看作品">
-              WORKS <Arrow />
-            </a>
           </div>
         </div>
         <div className="workshead" id="works-title">
