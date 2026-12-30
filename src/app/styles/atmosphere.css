@@ -10,36 +10,36 @@
   color: var(--copper);
 }
 
-/* Resting 3px paper-stack hint before the 04 -> 05 peel transition begins */
+/* Resting 3px straight paper-stack hint before the 04 -> 05 peel transition begins */
 .about-stage .paper-deck .paper-edge-1 {
-  opacity: 0.45;
-  transform: translateY(3px) scaleX(0.98);
+  opacity: 0.42;
+  border-radius: 0;
+  transform: translateY(3px) scaleX(1);
 }
 
-/* 05 Darkroom warm desk-lamp composite glow + pine-teal depth */
+/* 05 Darkroom warm desk-lamp composite glow + pine-teal depth (seamless feathering) */
 .services.night .services-glow {
   background:
     radial-gradient(
-      ellipse 52% 360px at 14% 170px,
-      rgba(255, 193, 106, 0.17) 0%,
-      rgba(214, 134, 58, 0.085) 38%,
-      transparent 74%
+      ellipse 48% 340px at 18% 210px,
+      rgba(255, 193, 106, 0.16) 0%,
+      rgba(214, 134, 58, 0.075) 36%,
+      transparent 70%
     ),
     radial-gradient(
-      ellipse 66% 520px at 26% 290px,
-      rgba(191, 115, 71, 0.11) 0%,
-      rgba(135, 69, 30, 0.04) 46%,
-      transparent 78%
+      ellipse 56% 460px at 32% 320px,
+      rgba(191, 115, 71, 0.095) 0%,
+      rgba(135, 69, 30, 0.035) 44%,
+      transparent 72%
     ),
     radial-gradient(
-      ellipse 78% 580px at 78% 36%,
-      rgba(33, 63, 54, 0.62) 0%,
-      rgba(21, 52, 46, 0.25) 48%,
-      transparent 76%
+      ellipse 54% 480px at 72% 40%,
+      rgba(33, 63, 54, 0.52) 0%,
+      rgba(21, 52, 46, 0.2) 45%,
+      transparent 70%
     );
-  mask-image: linear-gradient(to bottom, transparent 0%, black 120px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 120px);
-  transform-origin: 18% 180px;
+  mask-image: linear-gradient(to bottom, transparent 0%, black 180px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 180px);
 }
 .services.night .notes {
   background: transparent;

@@ -41,6 +41,7 @@ export function SiteMotion() {
           const paperShadow = aboutStage.querySelector<HTMLElement>(".paper-shadow");
           const edge1 = aboutStage.querySelector<HTMLElement>(".paper-edge-1");
           const edge2 = aboutStage.querySelector<HTMLElement>(".paper-edge-2");
+          const folioTail = aboutStage.querySelector<HTMLElement>(".folio-tail");
           const servicesReveal = document.querySelector<HTMLElement>(".services-reveal");
           const servicesGlow = document.querySelector<HTMLElement>(".services-glow");
 
@@ -77,16 +78,48 @@ export function SiteMotion() {
           if (edge1) {
             peel.fromTo(
               edge1,
-              { opacity: 0.45, y: 3, scaleX: 0.98 },
-              { opacity: 0.92, y: compact ? -4 : -14, scaleX: compact ? 0.928 : 0.922 },
+              {
+                opacity: 0.42,
+                y: 3,
+                scaleX: 1,
+                borderBottomLeftRadius: "0px",
+                borderBottomRightRadius: "0px",
+              },
+              {
+                opacity: 0.9,
+                y: compact ? -6 : -14,
+                scaleX: compact ? 0.928 : 0.922,
+                borderBottomLeftRadius: radius,
+                borderBottomRightRadius: radius,
+              },
               0,
             );
           }
           if (edge2) {
             peel.fromTo(
               edge2,
-              { opacity: 0, y: 0, scaleX: 0.96 },
-              { opacity: 0.68, y: compact ? 5 : -4, scaleX: compact ? 0.892 : 0.888 },
+              {
+                opacity: 0,
+                y: 0,
+                scaleX: 0.96,
+                borderBottomLeftRadius: "0px",
+                borderBottomRightRadius: "0px",
+              },
+              {
+                opacity: 0.65,
+                y: compact ? 2 : -5,
+                scaleX: compact ? 0.892 : 0.888,
+                borderBottomLeftRadius: radius,
+                borderBottomRightRadius: radius,
+              },
+              0,
+            );
+          }
+          if (folioTail) {
+            peel.fromTo(
+              folioTail,
+              { opacity: 1, y: 0 },
+              { opacity: 0, y: -8, duration: 0.38 },
               0,
             );
           }
@@ -99,7 +132,7 @@ export function SiteMotion() {
             );
           }
           if (servicesGlow) {
-            peel.fromTo(servicesGlow, { opacity: 0.22, scale: 0.9 }, { opacity: 1, scale: 1 }, 0);
+            peel.fromTo(servicesGlow, { opacity: 0.28 }, { opacity: 1 }, 0);
           }
         }
 
