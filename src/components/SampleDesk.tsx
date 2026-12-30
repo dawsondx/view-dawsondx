@@ -33,7 +33,14 @@ function Exam() {
         <button className="ink-btn" aria-pressed={checked} onClick={() => setChecked(!checked)}>
           {checked ? "取消高亮" : "核对出处"}
         </button>
-        <p role="status">{checked ? "答案 B。第六条规定的是工作日。" : ""}</p>
+        <div className="status-row">
+          <p role="status">{checked ? "答案 B。第六条规定的是工作日。" : ""}</p>
+          {checked && (
+            <span className="copper-stamp" aria-hidden="true">
+              已核对
+            </span>
+          )}
+        </div>
       </div>
     </>
   );
@@ -155,13 +162,20 @@ function Checkup() {
             全部保留
           </button>
         </div>
-        <p role="status">
-          {choice === "archive"
-            ? "模拟结果：保留 slides，副本移入暂存区。"
-            : choice === "keep"
-              ? "模拟结果：两个目录均保留。"
-              : "演示不会扫描或更改本机文件。"}
-        </p>
+        <div className="status-row">
+          <p role="status">
+            {choice === "archive"
+              ? "模拟结果：保留 slides，副本移入暂存区。"
+              : choice === "keep"
+                ? "模拟结果：两个目录均保留。"
+                : "演示不会扫描或更改本机文件。"}
+          </p>
+          {choice !== null && (
+            <span key={choice} className="copper-stamp" aria-hidden="true">
+              {choice === "archive" ? "已暂存" : "已保留"}
+            </span>
+          )}
+        </div>
       </div>
     </>
   );
@@ -207,7 +221,7 @@ export function SampleDesk({ children }: { children: ReactNode }) {
               <section className="sample" id={id} aria-label={featured[i].title + "交互样例"}>
                 <div className="sample-header">
                   <h3>{featured[i].title}</h3>
-                  <small>交互样例 · 预设数据</small>
+                  <small>互动演示</small>
                 </div>
                 <div className="sample-body">
                   <Preview />
