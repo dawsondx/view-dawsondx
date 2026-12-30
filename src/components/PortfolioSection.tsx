@@ -1,182 +1,126 @@
-"use client";
+import { hero, featured, products, contactRows } from "@/data/personal";
+import { SampleDesk } from "./SampleDesk";
+import { ActionLink, Arrow } from "./common/Studio";
+import { productCovers } from "./icons/ProductCovers";
 
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useReveal } from "@/hooks/useReveal";
-import { CountableText } from "@/components/common/CountableText";
-import { portfolio } from "@/data/personal";
+type Product = (typeof products)[number];
 
-gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-function CaseVisual({ item }: { item: (typeof portfolio.cases)[number] }) {
+function ProductNotes({ item }: { item: Product }) {
   return (
-    <div className={`case-visual case-visual--${item.variant}`} aria-hidden="true">
-      <div className="case-visual-top">
-        <span>{item.no} / {item.category}</span>
-        <span>DAWSON®</span>
+    <div className="notes">
+      <p>{item.description}</p>
+      <ul>
+        {item.highlights.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <small>{item.tech}</small>
+      <div className="choice">
+        {item.links.map((link) => (
+          <ActionLink href={link.href} key={link.href}>
+            {link.label}
+          </ActionLink>
+        ))}
       </div>
-      <div className="case-shape">
-        <span />
-        <span />
-        <span />
-      </div>
-      <strong className="case-metric">
-        <CountableText value={item.metricValue} />
-        <small>{item.metricSuffix}</small>
-      </strong>
-      <span className="case-visual-foot">MAKE IT CLEAR. MAKE IT WORK.</span>
     </div>
   );
 }
 
-export function PortfolioSection() {
-  const sectionRef = useReveal<HTMLElement>();
-
-  // 案例大数字随滚动做微视差，制造前后层次
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.utils.toArray<HTMLElement>(".case-metric").forEach((metric) => {
-          const trigger = metric.closest(".work-card") ?? metric;
-
-          gsap.fromTo(
-            metric,
-            { y: 26 },
-            {
-              y: -26,
-              ease: "none",
-              scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: 0.6 },
-            },
-          );
-        });
-      });
-    },
-    { scope: sectionRef },
-  );
-
-  // 桌面端固定作品区，随滚动横向展示作品卡片
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-        const wrap = sectionRef.current?.querySelector<HTMLElement>(".work-rail-wrap");
-        const rail = wrap?.querySelector<HTMLElement>(".work-rail");
-        const bar = wrap?.querySelector<HTMLElement>(".work-rail-progress > span");
-        if (!wrap || !rail) {
-          return;
-        }
-
-        wrap.classList.add("is-rail");
-        const distance = () => Math.max(0, rail.scrollWidth - wrap.clientWidth);
-
-        const tween = gsap.to(rail, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: wrap,
-            start: "top top+=104",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 0.7,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              if (bar) {
-                bar.style.transform = `scaleX(${self.progress})`;
-              }
-            },
-          },
-        });
-
-        return () => {
-          wrap.classList.remove("is-rail");
-          tween.scrollTrigger?.kill();
-          tween.kill();
-          gsap.set(rail, { clearProps: "transform" });
-        };
-      });
-    },
-    { scope: sectionRef },
-  );
-
+function Feature({ entry, number }: { entry: (typeof featured)[number]; number: number }) {
+  const item = products.find((p) => p.id === entry.id);
+  const action = item?.links.find((link) => link.label === entry.link);
+  const source = item?.links.find((link) => link.label === "查看源码");
+  if (!item || !action || !source) throw new Error(`Missing featured links for ${entry.id}`);
+  const Cover = productCovers[entry.id];
   return (
-    <section ref={sectionRef} id="work" className="work-section section-pad" aria-labelledby="work-title">
-      <div className="page-shell">
-        <div className="section-heading" data-reveal>
-          <div>
-            <p className="section-label"><span>01</span> SELECTED WORKS / 起点</p>
-            <h2 id="work-title">
-              <span className="mask-line">
-                <span className="mask-line-inner">做过，才算数。</span>
-              </span>
-            </h2>
-          </div>
-          <div className="section-intro">
-            <p>早期从 Office 培训、模板、知识库与书稿起步；现在的 AI 工程产品与 B 端交付案例，已在后面的产品矩阵展开。</p>
-            <a href={portfolio.pdfHref} target="_blank" rel="noreferrer" className="text-link">
-              完整作品集 <span aria-hidden="true">↗</span>
-            </a>
-            <a href="#resources" className="text-link">
-              看产品矩阵 <span aria-hidden="true">↓</span>
-            </a>
-          </div>
+    <article>
+      <a
+        className="workart"
+        aria-label={`${entry.title}，${entry.action}`}
+        target="_blank"
+        rel="noreferrer"
+        href={action.href}
+      >
+        <div className={`print cover-${entry.id}`}>
+          <svg viewBox="0 0 420 270" aria-hidden="true">
+            <g
+              fill="none"
+              transform="translate(210 135)"
+              stroke="currentColor"
+              strokeWidth={entry.id === "dawson-skill-checkup" ? 0.87 : 1.25}
+            >
+              <Cover />
+            </g>
+          </svg>
+          <span>{entry.en}</span>
+          <small>{String(number).padStart(2, "0")}</small>
+          <b>{entry.caption}</b>
         </div>
+      </a>
+      <div className="workname">
+        <h3>{entry.title}</h3>
+        <span>{entry.tag}</span>
       </div>
-
-      <div className="page-shell">
-        <div className="work-rail-wrap">
-          <div className="work-rail">
-            {portfolio.cases.map((item) => {
-              const hasOwnLink = "href" in item;
-
-              return (
-                <article key={item.id} className={`work-card work-card--${item.variant}`} data-reveal>
-                  <a
-                    href={hasOwnLink ? item.href : portfolio.pdfHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="work-card-link"
-                    aria-label={hasOwnLink ? `打开${item.title}` : `在完整作品集中查看${item.title}`}
-                  >
-                    <CaseVisual item={item} />
-                    <div className="work-card-body">
-                      <div>
-                        <p>{item.category}</p>
-                        <h3>{item.title}</h3>
-                      </div>
-                      <span className="round-arrow" aria-hidden="true">↗</span>
-                      <p className="work-description">{item.description}</p>
-                    </div>
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-          <div className="work-rail-progress" aria-hidden="true">
-            <span />
-          </div>
-          <p className="work-rail-hint" aria-hidden="true">
-            <span>SCROLL</span>
-            <span>→</span>
-          </p>
-        </div>
+      <p>{entry.summary}</p>
+      <div className="worklinks">
+        <ActionLink href={action.href}>{entry.action}</ActionLink>
+        <ActionLink href={source.href} className="source">
+          源码
+        </ActionLink>
       </div>
+      <details className="spec">
+        <summary>产品详情</summary>
+        <ProductNotes item={item} />
+      </details>
+    </article>
+  );
+}
 
-      <div className="page-shell">
-        <div className="also-row" data-reveal>
-          <p className="section-label">ALSO / 持续在做</p>
-          <ul>
-            {portfolio.also.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}</strong>
-                <span>{item.detail}</span>
-              </li>
+export function PortfolioSection() {
+  const other = products.filter((item) => !featured.some((entry) => entry.id === item.id));
+  const github = contactRows.find((item) => item.key === "GitHub")!;
+  return (
+    <section className="works paper" id="work" aria-labelledby="work-title">
+      <div className="wrap" id="works">
+        <div className="folio">
+          <span className="tab-label">01 &nbsp; / &nbsp; 作品索引</span>{" "}
+          <div className="index">
+            {hero.proof.map((item) => (
+              <a key={item.label} href={item.href}>
+                <strong>
+                  {item.value}
+                  <span>{item.suffix}</span>
+                </strong>
+                {item.label}
+                <Arrow />
+              </a>
             ))}
-          </ul>
+            <a className="scroll" href="#works-title" aria-label="下滑查看作品">
+              WORKS <Arrow />
+            </a>
+          </div>
+        </div>
+        <div className="workshead" id="works-title">
+          <h2 id="work-title">
+            我做的 <i>AI</i> 工具
+          </h2>
+          <ActionLink href={github.href}>更多开源作品</ActionLink>
+        </div>
+        <SampleDesk>
+          {featured.map((entry, i) => (
+            <Feature key={entry.id} entry={entry} number={i + 1} />
+          ))}
+        </SampleDesk>
+        <div className="more-work">
+          <h3>其他作品</h3>
+          <div className="directory">
+            {other.map((item) => (
+              <details key={item.id}>
+                <summary>{item.name}</summary>
+                <ProductNotes item={item} />
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>

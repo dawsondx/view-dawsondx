@@ -1,119 +1,72 @@
 "use client";
+import { useState, useRef, useEffect } from "react";
+import { Logo, Arrow } from "./common/Studio";
 
-import { useEffect, useRef, useState } from "react";
-import { siteConfig } from "@/data/personal";
-import { BrandMark } from "@/components/icons/BrandMark";
-
-const navigationItems = [
-  { href: "#work", label: "精选作品", en: "WORK" },
-  { href: "#services", label: "业务方向", en: "BUSINESS" },
-  { href: "#about", label: "关于我", en: "ABOUT" },
-  { href: "#resources", label: "产品资源", en: "PRODUCTS" },
+const sections = [
+  ["#work", "AI 作品"],
+  ["#ima", "ima 知识库"],
+  ["#office", "Office 教学"],
+  ["#about", "关于我"],
+  ["#services", "合作服务"],
 ] as const;
 
 export function SiteHeader() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (!isMenuOpen) return;
-
-    const previousOverflow = document.body.style.overflow;
-    const pageRegions = Array.from(document.querySelectorAll("main, body > footer"));
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsMenuOpen(false);
-        triggerRef.current?.focus();
-      }
-    };
-
-    document.body.style.overflow = "hidden";
-    pageRegions.forEach((region) => region.setAttribute("inert", ""));
-    const focusFrame = requestAnimationFrame(() => menuRef.current?.focus());
-    window.addEventListener("keydown", handleKeyDown);
-
+    if (!open) return;
+    function closeOutside(e: Event) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    const media = matchMedia("(min-width:901px)");
+    const close = () => setOpen(false);
+    media.addEventListener("change", close);
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
     return () => {
-      cancelAnimationFrame(focusFrame);
-      document.body.style.overflow = previousOverflow;
-      pageRegions.forEach((region) => region.removeAttribute("inert"));
-      window.removeEventListener("keydown", handleKeyDown);
+      media.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
     };
-  }, [isMenuOpen]);
-
-  const closeMenu = () => setIsMenuOpen(false);
-
+  }, [open]);
   return (
-    <>
-      <header className="site-header">
-        <a href="#top" className="brand" onClick={closeMenu} aria-label="Dawson 首页">
-          <span className="brand-mark"><BrandMark /></span>
-          <span className="brand-name">
-            Dawson
-            <small>AI Workflow Architect</small>
-          </span>
-        </a>
-
-        <nav className="desktop-nav" aria-label="主导航">
-          {navigationItems.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="header-actions">
-          <a href="#contact" className="button button--lime header-cta">
-            开始合作 <span aria-hidden="true">↗</span>
-          </a>
-          <button
-            ref={triggerRef}
-            type="button"
-            className="menu-toggle"
-            aria-controls="site-menu"
-            aria-expanded={isMenuOpen}
-            aria-label={isMenuOpen ? "关闭导航菜单" : "打开导航菜单"}
-            onClick={() => setIsMenuOpen((current) => !current)}
-          >
-            <span className={isMenuOpen ? "menu-glyph is-open" : "menu-glyph"} aria-hidden="true">
-              <span />
-              <span />
-            </span>
-          </button>
-        </div>
-      </header>
-
-      <div
-        ref={menuRef}
-        id="site-menu"
-        tabIndex={-1}
-        inert={!isMenuOpen}
-        className={isMenuOpen ? "menu-panel is-open" : "menu-panel"}
-        aria-hidden={!isMenuOpen}
+    <header
+      className="wrap"
+      ref={root}
+      onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          button.current?.focus();
+        }
+      }}
+      onClick={(e) => {
+        if ((e.target as Element).closest("a")) setOpen(false);
+      }}
+    >
+      <Logo />
+      <a className="talk" href="#contact">
+        聊聊合作 <Arrow />
+      </a>
+      <button
+        type="button"
         aria-label="导航菜单"
+        aria-controls="site-menu"
+        aria-expanded={open}
+        className="menu"
+        ref={button}
+        onClick={() => setOpen(!open)}
       >
-        <nav className="mobile-nav" aria-label="移动端导航">
-          {navigationItems.map((item, index) => (
-            <a
-              key={item.href}
-              href={item.href}
-              tabIndex={isMenuOpen ? 0 : -1}
-              onClick={closeMenu}
-              className="mobile-nav-link"
-            >
-              <span className="mobile-nav-index">0{index + 1}</span>
-              <span>{item.label}</span>
-              <span className="mobile-nav-en">{item.en}</span>
-            </a>
-          ))}
-        </nav>
-        <div className="mobile-menu-foot">
-          <p>{siteConfig.slogan}</p>
-          <a href="#contact" onClick={closeMenu} tabIndex={isMenuOpen ? 0 : -1}>
-            深圳 · 可远程协作 ↗
+        <span />
+        <span />
+      </button>
+      <nav id="site-menu" aria-label="主导航" className={open ? "open" : undefined}>
+        {sections.map(([href, label]) => (
+          <a key={href} href={href}>
+            {label}
           </a>
-        </div>
-      </div>
-    </>
+        ))}
+      </nav>
+    </header>
   );
 }

@@ -6,7 +6,7 @@ import { SiteMotion } from "@/components/common/SiteMotion";
 const siteUrl = "https://view.dawsondx.top";
 const title = "Dawson — 「Dawson聊AI提效」主理人 ｜ AI FDE";
 const description =
-  "Dawson：一线实体运维项目经理、AI 产品与工作流架构师、全栈独立开发者。提供企业级 AI Agent 与工作流定制、年度 AI 实战陪伴群、开源工具与 Office 设计交付。";
+  "Dawson，「Dawson聊AI提效」主理人。体验题印、Skill 指北和 Skill 深度体检，浏览 ima 效率工具知识库，了解 Office 教学与企业 AI 工作流定制。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

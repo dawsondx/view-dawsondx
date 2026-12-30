@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 
-const LINK_SELECTOR = "a, button, [role='button'], summary, label, select";
+const LINK_SELECTOR = "a, button, summary, [role='button'], label, select";
 const TEXT_SELECTOR = "input, textarea, [contenteditable='true']";
 
 /**
- * 品牌指针：D 标硬跟手 + 拖尾细环（05 + 06 混搭）。
+ * 品牌指针：D 标硬跟手 + 拖尾细环。
  * - D 标贴在指针坐标上，1:1 跟手，作为精确锚点
  * - 细环带缓动拖尾，静止时自动淡出，只在移动中显形
  * - 悬停可点元素：环撑开成瞄准圈，D 标轻微内收
@@ -141,7 +141,7 @@ export function CustomCursor() {
             strokeOpacity="0.85"
             strokeWidth="14"
           />
-          <rect x="4" y="4" width="92" height="92" rx="26" fill="#d8ff63" stroke="#141519" strokeWidth="6" />
+          <rect x="4" y="4" width="92" height="92" rx="26" fill="#ffc16a" stroke="#141519" strokeWidth="6" />
           <path
             fill="#141519"
             fillRule="evenodd"

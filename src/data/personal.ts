@@ -4,47 +4,65 @@ export const siteConfig = {
   location: "深圳",
   email: "dawsondx@foxmail.com",
   wechat: "dawsondx00",
-  slogan: "用 AI 打破信息差，打造普通人的第二成长曲线",
 } as const;
 
 export const hero = {
-  identities: [
-    "「Dawson聊AI提效」主理人",
-    "AI FDE",
-  ],
-  declaration:
-    "PMP 认证的一线实体运维项目经理，也是深耕 AI 商业化落地的全栈独立开发者。用确定性的工程与自动化工具，帮传统行业职场人干掉低效重复工作。",
+  title: "以前我找工具，",
+  intro: "我是 Dawson，「Dawson聊AI提效」主理人。",
+  background: "我教过 Office，也在 ima 分享效率工具。",
+  focus: "现在专注 AI 开发，帮你少做重复的事。",
   proof: [
-    { value: "3", label: "大型机场运维项目" },
-    { value: "100+", label: "服务学员群" },
-    { value: "1W+", label: "知识库用户" },
+    { value: "800", suffix: "+", label: "款效率工具", href: "#ima" },
+    { value: "1", suffix: "万+", label: "人加入 ima 知识库", href: "#ima" },
+    { value: "7", suffix: "期", label: "秋叶 Office 核心助教", href: "#office" },
   ],
 } as const;
 
 export const about = {
-  title: "从职场小白到 3 个大型机场项目，把 AI 用在最真实的一线。",
   story: [
-    "PMP 认证的一线实体运维项目经理，拥有 3 个大型机场运维项目的全周期管理经验；同时是深耕 AI 商业化落地的全栈独立开发者。",
-    "完整走过「职场小白 → 互联网 0-1 产品经理（软件 / 后台 / 小程序）→ 实体运维项目经理」的多次跨界跃迁。6 年 3 次转行，深知职场里每一次「不会」有多贵。",
-    "从 Office 小白自学起步，成为秋叶 Office ToB&C 核心助教，参与两轮课程研发升级、执笔《秒懂 Word》部分章节，服务过 100+ 学员群，也做过 5,500+ 下载模板与万元级定制设计。",
-    "擅长捕捉一线业务痛点，把复杂技术拆成普通人当天就能跑通的落地方案；主张用 AI 打破信息差，打造普通人的「第二成长曲线」。",
-    "持续关注前沿 AI 工具与工程实践，把一线踩坑经验过滤沉淀后，通过公众号、社群和开源工具分享出来。",
+    "我做过从 0 到 1 的互联网产品，也管理过三个大型机场的运维项目。六年里换了三次跑道，每次都得从头学一套工具。",
+    "后来我发现，大家卡住的地方很像。比如做一轮内训，制度文件就在手边，出题、核对出处、排版却要一遍遍重来。我做了题印，让 AI 先起草，最后由人逐题确认。",
+    "如今我在深圳做 AI 产品和工作流，也通过公众号、社群和开源项目分享实践。",
   ],
-  tags: [
-    "PMP 认证",
-    "3 个大型机场运维项目",
-    "互联网 0-1 产品经理",
-    "AI 产品与工作流架构师",
-    "全栈独立开发者",
-    "「Dawson聊AI提效」主理人",
-    "一线业务痛点洞察",
-    "秋叶 Office 核心助教",
-    "《秒懂 Word》著书合作者",
-    "100+ 学员群服务经验",
-    "51PPT 5500+ 下载",
-    "腾讯 ima 官方周精选",
-  ],
+  office:
+    "我连续 7 期担任秋叶 Office 打卡营核心助教，服务过 100 多个学员群。期间参与了两轮课程研发升级，也执笔了《秒懂 Word》的部分章节。",
+  teaching: "以前答疑，我会把一个难题拆成几步。现在做 AI 工具，我想看看其中哪几步可以直接省掉。",
 } as const;
+
+export const featured = [
+  {
+    id: "doc2exam",
+    title: "题印",
+    en: "Doc2Exam",
+    tag: "企业内训",
+    summary:
+      "把制度文档变成试卷。AI 起草，你逐题核对原文，再分别导出试题和答案解析两份 Word 文件。",
+    caption: "文档转试卷",
+    action: "免 Key 模拟体验",
+    link: "免 Key 体验",
+  },
+  {
+    id: "dawson-skills-radar",
+    title: "Skill 指北",
+    en: "Skills Radar",
+    tag: "工具发现",
+    summary:
+      "从要交付的成果出发，找适合的 Agent Skill。做课件、处理表格、写报告，都可以从这里开始。",
+    caption: "按任务找 Skill",
+    action: "打开指北",
+    link: "在线体验",
+  },
+  {
+    id: "dawson-skill-checkup",
+    title: "Skill 深度体检",
+    en: "Skill Checkup",
+    tag: "本地诊断",
+    summary: "装过的 Skill，哪些重复，哪些闲置？生成一份本地体检报告，由你决定去留。",
+    caption: "查重与清理",
+    action: "查看用法",
+    link: "快速开始",
+  },
+] as const;
 
 export const credentials = [
   { value: "PMP", label: "项目管理认证" },
@@ -55,120 +73,56 @@ export const credentials = [
 
 export const vision = {
   words: [
-    { index: "A.", en: "CRAFT", zh: "匠心", note: "AI 初稿加人工复核门禁，每一份交付都经得起业务检验" },
-    { index: "B.", en: "EFFICIENCY", zh: "效率", note: "把高频重复工作封装成可复用的工具、工作流与工程系统" },
-    { index: "C.", en: "GROWTH", zh: "成长", note: "用 AI 打破信息差，让非技术背景的人也能低门槛上手" },
+    { index: "A.", en: "CRAFT", zh: "匠心", note: "AI 写初稿，人核对出处、把关结果" },
+    {
+      index: "B.",
+      en: "EFFICIENCY",
+      zh: "效率",
+      note: "把高频重复工作封装成可复用的工具、工作流与工程系统",
+    },
+    {
+      index: "C.",
+      en: "GROWTH",
+      zh: "成长",
+      note: "用 AI 打破信息差，让非技术背景的人也能低门槛上手",
+    },
   ],
-  tagline: "不是因为厉害才开始，而是因为开始了才厉害。",
 } as const;
 
 export const portfolio = {
   pdfHref: "https://xyrr6q2wpo.feishu.cn/wiki/CQryw8TndidRKSkHs1KcEz18nfg",
   cases: [
     {
-      id: "open-source",
-      no: "01",
-      variant: "oss",
-      category: "开源 / 独立开发",
-      title: "开源产品矩阵",
-      description:
-        "6 个独立开发的开源工具：Dawson 题印、Skill 指北、Skill 深度体检工作台、Emoji Clip、报价沙盘、模拟面试。",
-      metricValue: "6",
-      metricSuffix: "项",
-      href: "https://github.com/dawsondx",
-    },
-    {
-      id: "knowledge-base",
-      no: "02",
-      variant: "library",
-      category: "知识产品 / 知识库",
-      title: "《工具神器搜罗》",
-      description: "800+ 工具整理成可检索的知识库，1W+ 人加入，ima 官方每周精选。",
-      metricValue: "1W",
-      metricSuffix: "+",
-      href: "https://ima.qq.com/wiki/?shareId=07061007500c6201187ddb696ec0b8417b2d3a74dc33a558bdf9f6d070410ef9",
-    },
-    {
       id: "office-camp",
       no: "03",
-      variant: "camp",
       category: "教育培训 / 助教",
       title: "秋叶 Office 打卡营",
-      description:
-        "连续 7 期核心助教，日均答疑数十条。把「不会」拆成可以照着做的步骤。",
-      metricValue: "7",
-      metricSuffix: "期+",
+      description: "连续 7 期核心助教，日均答疑数十条。把「不会」拆成可以照着做的步骤。",
     },
     {
       id: "ppt-template",
       no: "04",
-      variant: "deck",
       category: "设计 / 模板",
       title: "51PPT 模板设计",
       description: "单套免费模板下载 5500+，用可复用的版式把内容放进专业框架。",
-      metricValue: "5500",
-      metricSuffix: "+",
     },
     {
       id: "course-development",
       no: "05",
-      variant: "book",
       category: "出版 / 课研",
       title: "《秒懂 Word》书稿",
       description: "参与书稿撰写与 Excel 课件制作，把经验写成可复用的教材。",
-      metricValue: "2",
-      metricSuffix: "项",
     },
   ],
   also: [
     { title: "职场加速器", detail: "认证讲师 · 2 期 · 线下 ToB 助教" },
     { title: "定制设计", detail: "PPT / 海报 · 变现 ¥1 万+ · 教育 / 互联网 / 传统企业" },
-    { title: "AI 实践", detail: "智能体 / 番茄钟 / 浏览器扩展" },
-    { title: "年度陪伴群", detail: "59 元/年 · 即日起 — 2027.12.31" },
-    { title: "企业级交付", detail: "Dawson 题印（dawson-doc2exam） / 报价沙盘 / 测评报告自动化" },
-    { title: "开源矩阵", detail: "dawson-skills-radar / dawson-skill-checkup / dawson-doc2exam" },
   ],
 } as const;
-
-export const businessTracks = [
-  {
-    index: "C",
-    eyebrow: "FOR INDIVIDUALS",
-    name: "认知升级与实战陪伴",
-    description:
-      "公众号「Dawson聊AI提效」持续输出一线实测过的 AI 工具工作流、独立开发复盘与提效指南；年度陪伴群提供超长周期实战陪伴。",
-    meta: "Dawson 年度陪伴群 · 59 元/年 · 即日起 — 2027.12.31",
-    slogan: "一起升级认知、玩转工具、跑赢时间",
-    points: [
-      "高价值信息差筛选",
-      "AI 实战工作流与源码开源",
-      "定制设计福利与 Office 兜底",
-      "工具实操答疑",
-      "适合职场人 / AI 学习者 / 副业行动派",
-    ],
-  },
-  {
-    index: "B",
-    eyebrow: "FOR BUSINESS",
-    name: "企业级 AI Agent 与工作流定制",
-    description:
-      "不做大模型抽卡，用确定性工程逻辑给 AI 套上缰绳：从业务边界、状态机、幂等性、有界重试到人工复核门禁，交付能抗住业务检验的系统。",
-    meta: "Coze / 飞书多维表 / 独立前后端系统 / 工程化改造",
-    slogan: "先弄清业务，再选择工具，最后交付系统",
-    points: [
-      "企业级 AI Agent 架构开发",
-      "复杂业务工作流定制",
-      "出处锁定与防幻觉溯源",
-      "统一状态机与崩溃恢复",
-      "私有化 / 本地化处理与交付",
-    ],
-  },
-] as const;
 
 export const enterpriseCases = [
   {
     id: "doc2exam",
-    no: "01",
     name: "非标制度文档转标准化题库系统",
     description:
       "Dawson 题印（dawson-doc2exam）：考点抽取、程序级 SourceBlock 防幻觉溯源、固定槽位与选项平衡、人工全量复核门禁，一键生成题目版与答案解析版双 Word。",
@@ -177,7 +131,6 @@ export const enterpriseCases = [
   },
   {
     id: "bid-sandbox",
-    no: "02",
     name: "工程与运维招投标价格策略沙盘",
     description:
       "投标价格优势判断器 Pro v6.6：零依赖单文件量化决策系统，内置 4 类基准价规则、竞对随机扰动与二维敏感性热力图，辅助锁定稳健报价区间。",
@@ -186,10 +139,8 @@ export const enterpriseCases = [
   },
   {
     id: "report-automation",
-    no: "03",
     name: "问卷结果自动化生成测评报告",
-    description:
-      "打通数据采集与结构化排版链路，实现千人千面长文本深度测评报告的自动化渲染与交付。",
+    description: "打通数据采集与结构化排版链路，实现千人千面长文本深度测评报告的自动化渲染与交付。",
     tags: ["数据采集", "长文本渲染", "批量交付"],
     link: null,
   },
@@ -197,27 +148,12 @@ export const enterpriseCases = [
 
 export const products = [
   {
-    id: "homepage",
-    no: "01",
-    category: "个人数字主页",
-    name: "view.dawsondx.top",
-    description: "个人全栈项目动态、实战思考、工具体验与商业合作总入口。",
-    highlights: [
-      "展示独立开发开源产品矩阵与一线 AI 提效方法论",
-      "汇总 C 端年度陪伴群与 B 端企业级工作流定制服务",
-      "一站式了解项目全景与合作方式",
-    ],
-    tech: "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4",
-    links: [{ label: "在线访问", href: "https://view.dawsondx.top/" }],
-  },
-  {
     id: "doc2exam",
-    no: "02",
     category: "企业内训 / 标准化出题",
     name: "dawson-doc2exam · AI 出题精灵",
     description: "Dawson 题印：把非标制度文档变成「AI 初稿 + 人工复核」的标准化题库系统。",
     highlights: [
-      "SourceBlock 锁定原文出处，杜绝伪造页码；两阶段抽取去重与二分匹配配平",
+      "用 SourceBlock 记录原文出处和页码，分两阶段抽取、去重，再按题型配平",
       "统一状态机 + SSE / Last-Event-ID + Idempotency-Key，支持断点续传与崩溃恢复",
       "题目版 / 答案解析版双 Word 校验导出，支持免 Key 模拟体验与桌面自托管",
       "网页版 BYOK 在浏览器本地解析文件，出题时将所需文本发送至所选 AI 服务端点",
@@ -231,13 +167,12 @@ export const products = [
   },
   {
     id: "dawson-skills-radar",
-    no: "03",
     category: "Agent Skills 导航库",
     name: "dawson-skills-radar · Skill 指北",
     description: "为 AI Agent 开发者与高阶玩家整理的开源 Skills 精选导航库。",
     highlights: [
-      "精选 294 个开源 Skills，按 11 大产物分类，一键复制 npx skills add 指令",
-      "真实演示图 / 逐仓插画双视图，无图仓库动态生成 135+ 张视觉封面",
+      "按交付成果分类精选开源 Skills，一键复制 npx skills add 指令",
+      "真实演示图 / 逐仓插画双视图，为缺少演示图的仓库生成封面",
       "构建期 node:vm 预渲染与上游元数据离线快照，支持 / 搜索与 D 键主题切换",
     ],
     tech: "Vanilla JS · HTML5 · CSS3 · Node.js 构建预渲染 · 零运行时依赖",
@@ -248,10 +183,10 @@ export const products = [
   },
   {
     id: "dawson-skill-checkup",
-    no: "04",
     category: "Agent Skill 体检与瘦身",
     name: "dawson-skill-checkup · Skill 深度体检工作台",
-    description: "跨工具扫描隐藏关闭配置与真实调用频次，生成离线交互 HTML 体检工作台并交回 AI 自动瘦身。",
+    description:
+      "跨工具扫描隐藏关闭配置与真实调用频次，生成离线交互 HTML 体检工作台并交回 AI 自动瘦身。",
     highlights: [
       "覆盖 Claude Code、Codex、Cursor、Antigravity、Trae、Kiro、Skillshare 等 7 类环境",
       "提供百分制健康分仪表、重复膨胀诊断、异常关闭排查与衣柜暂存唤醒",
@@ -265,7 +200,6 @@ export const products = [
   },
   {
     id: "bid-sandbox",
-    no: "05",
     category: "招投标 / 报价决策",
     name: "投标价格优势判断器 Pro v6.6",
     description: "工程与运维招投标阶段的报价得分测算与敏感性博弈沙盘。",
@@ -279,7 +213,6 @@ export const products = [
   },
   {
     id: "emoji-clip",
-    no: "06",
     category: "新媒体 / 本地图像处理",
     name: "Emoji Clip",
     description: "表情包制作一站搞定的免费在线素材处理工具集。",
@@ -293,7 +226,6 @@ export const products = [
   },
   {
     id: "auto-interview",
-    no: "07",
     category: "求职 / 招聘评估",
     name: "全自动模拟面试系统",
     description: "面向求职打磨与企业招聘评估的多角色 AI 协同面试系统。",
@@ -305,6 +237,19 @@ export const products = [
     tech: "Trae 多 Agent · Multi-Skill 协同工作流",
     links: [{ label: "咨询同类系统", href: "#contact" }],
   },
+  {
+    id: "homepage",
+    category: "个人数字主页",
+    name: "view.dawsondx.top",
+    description: "这是我的个人站。你可以在这里试用 AI 工具，查找教学作品，也可以联系我一起做项目。",
+    highlights: [
+      "从题印、Skill 指北和 Skill 深度体检直接进入体验或源码",
+      "收录两个 ima 知识库和 Office 教学作品",
+      "提供企业案例、工作流定制和年度陪伴群介绍",
+    ],
+    tech: "Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · GSAP · Three.js",
+    links: [{ label: "在线访问", href: "https://view.dawsondx.top/" }],
+  },
 ] as const;
 
 export const resources = {
@@ -313,8 +258,8 @@ export const resources = {
       id: "tool-trove",
       title: "《工具神器搜罗》",
       description:
-        "800+ 工具整理成语雀「哆啦口袋」小组与 ima 知识库，1W+ 人在用，覆盖办公效率、设计创作、AI 智能、开发工具。",
-      feature: "ima 官方每周精选 · 7.21 — 7.27",
+        "我把搜集的 800 多款工具按用途整理进腾讯 ima 和语雀「哆啦口袋」。下次要处理表格、做设计，或找一个好用的 AI 助手，直接在库里搜就行。",
+      feature: "已有 1 万多人加入，入选腾讯 ima 官方每周精选。",
       href: "https://ima.qq.com/wiki/?shareId=07061007500c6201187ddb696ec0b8417b2d3a74dc33a558bdf9f6d070410ef9",
       members: "1W+",
       qr: "/qrcode-ima.webp",
@@ -323,8 +268,7 @@ export const resources = {
     {
       id: "ai-tools",
       title: "《AI 工具与实战库》",
-      description:
-        "AI 工具与实战方法合集，从入门操作到自动化落地，按主题整理，持续更新。",
+      description: "AI 工具与实战方法合集，从入门操作到自动化落地，按主题整理，持续更新。",
       feature: "从入门到自动化落地",
       href: "https://ima.qq.com/wiki/?shareId=faa040dae70a54e5f8b8695c459e4c0ee2bdecca7c1b89eaffde1d54888b1247",
       members: null,
@@ -344,37 +288,57 @@ export const resources = {
 
 export const services = [
   {
-    index: "01",
-    name: "C 端 · 年度实战陪伴群",
-    tag: "陪伴",
-    description: "公众号「Dawson聊AI提效」与 59 元/年年度陪伴群，只分享当天能用上的 AI 实操方法。",
-    features: [
+    name: "企业 AI Agent 与工作流定制",
+    action: "聊业务场景",
+    description:
+      "从业务边界和人工复核点开始设计。为关键步骤设置状态记录、有限次重试和重复请求保护，让任务中断后可以继续。",
+    meta: "Coze / 飞书多维表 / 独立前后端系统 / 工程化改造",
+    points: [
+      "企业级 AI Agent 架构开发",
+      "复杂业务工作流定制",
+      "出处锁定与防幻觉溯源",
+      "状态记录、崩溃恢复与人工复核",
+      "私有化 / 本地化处理与交付",
+    ],
+  },
+
+  {
+    name: "年度 AI 实战陪伴群",
+    action: "咨询年度陪伴群",
+    description:
+      "公众号「Dawson聊AI提效」持续输出一线实测过的 AI 工具工作流、独立开发复盘与提效指南；年度陪伴群提供工具答疑和项目实践指导。",
+    meta: "Dawson 年度陪伴群 · 59 元/年 · 即日起 — 2027.12.31",
+    points: [
       "高价值信息差筛选",
-      "AI 实战工作流与源码开源",
-      "定制设计福利 / 专业级 Office 兜底",
+      "AI 工作流实战与开源代码",
+      "定制设计福利与 Office 兜底",
       "工具实操答疑",
+      "适合职场人 / AI 学习者 / 副业行动派",
     ],
   },
   {
-    index: "02",
-    name: "B 端 · AI Agent 与工作流定制",
-    tag: "工程",
-    description: "面向企业级业务场景，交付可复核、可恢复、能抗住生产检验的 AI 工作流与工程系统。",
-    features: ["Coze / 飞书多维表 / 独立前后端", "需求拆解与 Agent 架构", "出处锁定 / 状态机 / 幂等性", "人工复核门禁与本地化交付"],
+    meta: "",
+    name: "Office 教学与视觉设计",
+    action: "咨询培训与设计",
+    description: "面向团队和个人，提供 PPT、海报和 Word 文档的设计交付与 Office 实操培训。",
+    points: [
+      "课程与课件设计",
+      "文档排版、图表与模板制作",
+      "Office 疑难解答",
+      "印刷与屏幕双场景输出",
+    ],
   },
   {
-    index: "03",
-    name: "Office 与视觉设计交付",
-    tag: "设计",
-    description: "保留多年 Office 助教与定制设计经验，继续承接 PPT、海报、Word 排版与疑难解答。",
-    features: ["7 期秋叶 Office 核心助教", "5500+ 模板下载 / ¥1 万+ 定制变现", "逻辑 + 视觉双重打磨", "印刷与屏幕双场景输出"],
-  },
-  {
-    index: "04",
+    meta: "",
     name: "效率咨询与工具开源",
-    tag: "提效",
-    description: "从 800+ 工具收藏与一线运维经验中精准匹配，把重复工作封装成可复用工具与自动化流程。",
-    features: ["两座 ima 知识库 · 1W+ 用户", "公众号 / 社群实战陪伴", "问卷、报告、题库等流程自动化", "开源产品与源码分享"],
+    action: "聊聊提效需求",
+    description: "结合实际业务选择工具，或把高频任务做成可复用的小程序。",
+    points: [
+      "工具选型与工作流梳理",
+      "智能体、番茄钟、浏览器扩展",
+      "问卷、报告和题库自动化",
+      "开源产品与源码分享",
+    ],
   },
 ] as const;
 
@@ -397,8 +361,16 @@ export const contactRows = [
   { key: "邮箱", value: "dawsondx@foxmail.com", href: "mailto:dawsondx@foxmail.com" },
   { key: "微信", value: "dawsondx00（备注来意）", href: "#collaborate" },
   { key: "GitHub", value: "github.com/dawsondx", href: "https://github.com/dawsondx" },
-  { key: "知乎", value: "zhihu.com/people/dawsondx", href: "https://www.zhihu.com/people/dawsondx" },
-  { key: "小红书", value: "@Dawson", href: "https://www.xiaohongshu.com/user/profile/6303a620000000001200d7bd" },
+  {
+    key: "知乎",
+    value: "zhihu.com/people/dawsondx",
+    href: "https://www.zhihu.com/people/dawsondx",
+  },
+  {
+    key: "小红书",
+    value: "@Dawson",
+    href: "https://www.xiaohongshu.com/user/profile/6303a620000000001200d7bd",
+  },
   { key: "语雀", value: "yuque.com/dawsondx", href: "https://www.yuque.com/dawsondx" },
 ] as const;
 

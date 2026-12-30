@@ -19,12 +19,12 @@ npm run dev
 
 | 要改的内容 | 维护位置 |
 | --- | --- |
-| 身份、标题和分享预览 | `siteConfig.title`、`hero.identities`、[页面元数据](src/app/layout.tsx) 和 [分享图](public/seo/og.png) |
-| 精选作品 | `portfolio.cases` 中有 `href` 的卡片直达项目，其余打开 `portfolio.pdfHref` |
-| 服务、企业案例和经历 | `businessTracks`、`services`、`enterpriseCases`、`about` 和 `credentials` |
-| 产品与知识库 | `products` 包含本站，精选区的开源工具数单独维护。增删时检查卡片编号、摘要和链接。知识库见 `resources.knowledgeBases` |
+| 身份、标题和分享预览 | `siteConfig.title`、`hero`、[首屏](src/components/HeroSection.tsx)、[页面元数据](src/app/layout.tsx) 和 [分享图](public/seo/og.png) |
+| AI 作品 | `products` 维护全部产品。用 `featured` 指定首页精选、摘要和主链接标签，封面按产品 ID 对应 [ProductCovers](src/components/icons/ProductCovers.tsx)。样例按同一 ID 配置于 [SampleDesk](src/components/SampleDesk.tsx)，仅在浏览器内演示预设数据，不调用模型或扫描设备。其余产品自动列入「其他作品」。 |
+| 知识库与 Office 教学 | `resources.knowledgeBases`、`about`、`portfolio.cases` 和 `portfolio.pdfHref`。[LessonBook](src/components/LessonBook.tsx) 中的 PPT 示例取自公开作品集第 12、8、10 页，图片与页面旁的设计解读分开维护。数据变动时同步核对首屏 `hero.proof`。 |
+| 服务、企业案例和经历 | `services`、`enterpriseCases`、`about.story`、`credentials` 和 `skills` |
 | 联系方式和备案 | `siteConfig`、`contactRows`、`resources.collaborate`、`resources.channels`、`beian` 和 [公开资源](public/) |
-| 样式和动效 | [全局样式](src/app/globals.css) 使用 Tailwind CSS 4 和自定义类。[SiteMotion](src/components/common/SiteMotion.tsx) 用 GSAP 控制滚动动效和区块背景 |
+| 样式和动效 | [全局样式](src/app/globals.css) 控制布局和封面动画，[SiteMotion](src/components/common/SiteMotion.tsx) 用 GSAP 控制滚动。[GoldDust](src/components/common/GoldDust.tsx) 按需加载 Three.js，关闭动效或无法使用 WebGL 2 时显示静态背景。 |
 
 ## 构建与发布
 
