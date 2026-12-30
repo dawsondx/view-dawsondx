@@ -1,5 +1,48 @@
+import "@/app/styles/atmosphere.css";
 import { about, credentials, skills } from "@/data/personal";
 import { Arrow, Eyebrow } from "./common/Studio";
+
+interface QuoteSegment {
+  text: string;
+  accent: boolean;
+}
+
+const ACCENT_PHRASE = "直接省掉。";
+
+function splitTeachingQuote(text: string): QuoteSegment[] {
+  const clauses = text.match(/[^，。]+[，。]?/g) ?? [text];
+  const segments: QuoteSegment[] = [];
+  let hasAccent = false;
+
+  for (const clause of clauses) {
+    const accentIndex = clause.indexOf(ACCENT_PHRASE);
+    if (accentIndex !== -1) {
+      const leading = clause.slice(0, accentIndex);
+      if (leading) {
+        segments.push({ text: leading, accent: false });
+      }
+      segments.push({ text: ACCENT_PHRASE, accent: true });
+      const trailing = clause.slice(accentIndex + ACCENT_PHRASE.length);
+      if (trailing) {
+        segments.push({ text: trailing, accent: false });
+      }
+      hasAccent = true;
+    } else {
+      segments.push({ text: clause, accent: false });
+    }
+  }
+
+  if (!hasAccent && segments.length > 0) {
+    segments[segments.length - 1] = {
+      ...segments[segments.length - 1],
+      accent: true,
+    };
+  }
+
+  return segments;
+}
+
+const teachingSegments = splitTeachingQuote(about.teaching);
 
 export function AboutVision() {
   return (
@@ -46,7 +89,14 @@ export function AboutVision() {
             </div>
             <blockquote>
               <span aria-hidden="true">“</span>
-              {about.teaching}
+              {teachingSegments.map((segment, index) => (
+                <span
+                  key={`${index}-${segment.text}`}
+                  className={segment.accent ? "ink-segment ink-accent" : "ink-segment"}
+                >
+                  {segment.text}
+                </span>
+              ))}
             </blockquote>
           </div>
           <div className="wrap folio-tail-bar">
