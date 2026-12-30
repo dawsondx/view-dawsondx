@@ -4,7 +4,6 @@ export const siteConfig = {
   location: "深圳",
   email: "dawsondx@foxmail.com",
   wechat: "dawsondx00",
-  newsletter: "Dawson聊AI提效",
   slogan: "用 AI 打破信息差，打造普通人的第二成长曲线",
 } as const;
 
@@ -65,8 +64,6 @@ export const vision = {
 
 export const portfolio = {
   pdfHref: "https://xyrr6q2wpo.feishu.cn/wiki/CQryw8TndidRKSkHs1KcEz18nfg",
-  pdfMeta: "PDF / 2.5MB · 飞书云文档",
-  proofNote: "数字不是目标，是持续交付价值留下的刻度。",
   cases: [
     {
       id: "open-source",
@@ -78,7 +75,6 @@ export const portfolio = {
         "6 个独立开发的开源工具：Dawson 题印、Skill 指北、Skill 深度体检工作台、Emoji Clip、报价沙盘、模拟面试。",
       metricValue: "6",
       metricSuffix: "项",
-      metricLabel: "6 项",
       href: "https://github.com/dawsondx",
     },
     {
@@ -90,15 +86,7 @@ export const portfolio = {
       description: "800+ 工具整理成可检索的知识库，1W+ 人加入，ima 官方每周精选。",
       metricValue: "1W",
       metricSuffix: "+",
-      metricLabel: "1W+",
       href: "https://ima.qq.com/wiki/?shareId=07061007500c6201187ddb696ec0b8417b2d3a74dc33a558bdf9f6d070410ef9",
-      cover: {
-        topLeft: "03 / 知识",
-        topRight: "IMA / KNOWLEDGE BASE",
-        name: ["《工具神器", "搜罗》"],
-        role: ["1W+ 用户", "官方精选"],
-        side: "KNOWLEDGE BASE / 800+ TOOLS",
-      },
     },
     {
       id: "office-camp",
@@ -110,14 +98,6 @@ export const portfolio = {
         "连续 7 期核心助教，日均答疑数十条。把「不会」拆成可以照着做的步骤。",
       metricValue: "7",
       metricSuffix: "期+",
-      metricLabel: "7 期+",
-      cover: {
-        topLeft: "01 / 教育",
-        topRight: "7 TERMS / CORE TA",
-        name: ["秋叶 Office", "打卡营"],
-        role: ["核心助教", "答疑 / 点评"],
-        side: "OFFICE CAMP / ANSWER & REVIEW",
-      },
     },
     {
       id: "ppt-template",
@@ -128,14 +108,6 @@ export const portfolio = {
       description: "单套免费模板下载 5500+，用可复用的版式把内容放进专业框架。",
       metricValue: "5500",
       metricSuffix: "+",
-      metricLabel: "5500+",
-      cover: {
-        topLeft: "02 / 设计",
-        topRight: "TEMPLATE / 51PPT",
-        name: ["51PPT", "模板设计"],
-        role: ["单模板下载", "版式系统"],
-        side: "TEMPLATE / LAYOUT SYSTEM",
-      },
     },
     {
       id: "course-development",
@@ -146,15 +118,6 @@ export const portfolio = {
       description: "参与书稿撰写与 Excel 课件制作，把经验写成可复用的教材。",
       metricValue: "2",
       metricSuffix: "项",
-      metricLabel: "2 项",
-      cover: {
-        topLeft: "04 / 出版",
-        topRight: "BOOK / COURSEWARE",
-        name: ["书稿 / 课件"],
-        role: ["著书合作者", "秋叶 Office"],
-        side: "BOOK / COURSEWARE",
-        note: ["《秒懂 Word》书稿撰写", "《和秋叶一起学 Excel》课件 / 剪辑"],
-      },
     },
   ],
   also: [
@@ -209,7 +172,7 @@ export const enterpriseCases = [
     name: "非标制度文档转标准化题库系统",
     description:
       "Dawson 题印（dawson-doc2exam）：考点抽取、程序级 SourceBlock 防幻觉溯源、固定槽位与选项平衡、人工全量复核门禁，一键生成题目版与答案解析版双 Word。",
-    tags: ["SSE 断点续传", "Idempotency-Key 幂等", "BYOK 数据不出本地"],
+    tags: ["SSE 断点续传", "Idempotency-Key 幂等", "BYOK 浏览器直连"],
     link: { label: "查看源码", href: "https://github.com/dawsondx/dawson-doc2exam" },
   },
   {
@@ -256,7 +219,8 @@ export const products = [
     highlights: [
       "SourceBlock 锁定原文出处，杜绝伪造页码；两阶段抽取去重与二分匹配配平",
       "统一状态机 + SSE / Last-Event-ID + Idempotency-Key，支持断点续传与崩溃恢复",
-      "题目版 / 答案解析版双 Word 校验导出，支持 BYOK 纯前端直连、免 Key 模拟体验与桌面自托管",
+      "题目版 / 答案解析版双 Word 校验导出，支持免 Key 模拟体验与桌面自托管",
+      "网页版 BYOK 在浏览器本地解析文件，出题时将所需文本发送至所选 AI 服务端点",
     ],
     tech: "Python 3.14 · FastAPI · SQLAlchemy 2.0 · React 19 · TS 6 · Vite 8 · Tailwind CSS 4",
     links: [
@@ -369,9 +333,7 @@ export const resources = {
     },
   ],
   collaborate: {
-    title: "开放合作",
     description: "企业级 AI Agent / 工作流定制 / 年度陪伴群 / PPT 与海报定制。深圳，可远程协作。",
-    location: "深圳 · 可远程协作",
     wechatQr: "/qrcode-wechat.webp",
   },
   channels: [

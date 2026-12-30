@@ -1,50 +1,26 @@
-name: Feature Request
-description: Suggest a new feature or improvement
-title: "[Feature]: "
+name: 网站改进建议
+description: 建议改进作品集内容、交互或维护流程
+title: "[建议] "
 labels: ["enhancement"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        Thanks for suggesting a feature! Please describe the problem and your proposed solution.
-
-  - type: textarea
-    id: problem
-    attributes:
-      label: Problem
-      description: What problem does this feature solve? What's missing or frustrating?
-      placeholder: "I'm always frustrated when..."
-    validations:
-      required: true
-
-  - type: textarea
-    id: solution
-    attributes:
-      label: Proposed Solution
-      description: How would you like this to work?
-    validations:
-      required: true
-
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Alternatives Considered
-      description: Any other approaches you've thought about?
-
   - type: dropdown
     id: category
     attributes:
-      label: Category
+      label: 涉及内容
       options:
-        - Cloning pipeline
-        - Asset extraction
-        - Component generation
-        - Documentation
-        - Developer experience
-        - Other
-
+        - 作品、产品与知识库
+        - 业务介绍与联系方式
+        - 导航、动效与无障碍体验
+        - 本地开发、部署与文档
+        - 其他
   - type: textarea
-    id: additional
+    id: problem
     attributes:
-      label: Additional Context
-      description: Screenshots, mockups, links, or any other context.
+      label: 想解决什么问题
+      description: 请说明在哪个场景遇到了什么困难。
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 希望怎样改进

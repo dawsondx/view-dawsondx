@@ -1,53 +1,37 @@
 # Dawson · 个人作品集
 
-Dawson 的个人网站：Office 培训讲师、PPT 定制设计师、神器收藏家、AI 应用探索者。
-
-线上地址：[view.dawsondx.top](https://view.dawsondx.top/)
-
-## 技术栈
-
-- Next.js 16（App Router）+ React 19 + TypeScript
-- Tailwind CSS v4 + oklch 设计令牌
-- 编辑排版风格：PP Editorial New / Martian Mono
-- 响应式布局：桌面双栏书页，平板与移动端单栏
+[view.dawsondx.top](https://view.dawsondx.top/) 是「Dawson聊AI提效」主理人、AI FDE Dawson 的个人主页。站点展示精选作品、企业 AI 工作流案例、独立开发产品、知识库和合作方式。
 
 ## 本地开发
 
+使用 Node.js 24 和 npm，在仓库根目录运行以下命令。
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-访问 `http://localhost:3000`。
+默认访问 [localhost:3000](http://localhost:3000)，端口被占用时以终端输出为准。提交前运行 `npm run check`，依次执行 `npm run lint`、`npm run typecheck` 和 `npm run build`。
 
-## 常用命令
+## 从哪里改
 
-| 命令 | 说明 |
+首页由 Next.js 16 App Router、React 19 和 TypeScript 构建。区块顺序见 [page.tsx](src/app/page.tsx)，大部分内容集中在 [personal.ts](src/data/personal.ts)。
+
+| 要改的内容 | 维护位置 |
 | --- | --- |
-| `npm run dev` | 启动开发服务器 |
-| `npm run build` | 生产构建（standalone 输出） |
-| `npm run lint` | ESLint 检查 |
-| `npm run typecheck` | TypeScript 检查 |
-| `npm run check` | lint + typecheck + build |
+| 身份、标题和分享预览 | `siteConfig.title`、`hero.identities`、[页面元数据](src/app/layout.tsx) 和 [分享图](public/seo/og.png) |
+| 精选作品 | `portfolio.cases` 中有 `href` 的卡片直达项目，其余打开 `portfolio.pdfHref` |
+| 服务、企业案例和经历 | `businessTracks`、`services`、`enterpriseCases`、`about` 和 `credentials` |
+| 产品与知识库 | `products` 包含本站，精选区的开源工具数单独维护。增删时检查卡片编号、摘要和链接。知识库见 `resources.knowledgeBases` |
+| 联系方式和备案 | `siteConfig`、`contactRows`、`resources.collaborate`、`resources.channels`、`beian` 和 [公开资源](public/) |
+| 样式和动效 | [全局样式](src/app/globals.css) 使用 Tailwind CSS 4 和自定义类。[SiteMotion](src/components/common/SiteMotion.tsx) 用 GSAP 控制滚动动效和区块背景 |
 
-## 目录结构
+## 构建与发布
 
-```text
-src/
-  app/          # 路由、全局样式与页面元信息
-  components/   # 页面区块与交互组件
-  data/         # 作品、知识库、技能等站点内容
-  hooks/        # 滚动揭示等自定义 hooks
-public/         # 字体、二维码、头像与站点图片
-docs/           # 设计与逆向研究资料
-```
+[Next.js 配置](next.config.ts) 启用静态导出。运行 `npm run build` 后，完整站点位于 `out/`。部署前可检查 `out/index.html`、`out/CNAME`、`out/.nojekyll` 和 `out/seo/og.png`。
 
-## 部署
+- [CI](.github/workflows/ci.yml) 检查推送到 `main` 的提交和目标为 `main` 的 PR。
+- [GitHub Pages](.github/workflows/deploy.yml) 在推送到 `main` 或手动触发时独立构建并上传 `out/`。确认发布时核对部署任务的提交号和线上页面。
+- Cloudflare Web Analytics 脚本随首页导出。可选的页脚计数器需要单独部署 Worker 和 D1，见 [访问统计说明](docs/analytics-setup.md)。
 
-当前构建产物为 Next.js standalone，可部署到任意 Node.js 环境或 Vercel。仓库不包含 GitHub Pages 部署配置。
-
-## 来源与许可
-
-项目骨架基于 [AI Website Cloner Template](https://github.com/JCodesMore/ai-website-cloner-template)（MIT License），页面设计、文案与内容已重做为 Dawson 的个人作品集。
-
-代码以 MIT License 发布。
+[更新记录](CHANGELOG.md) · 项目骨架源自 [AI Website Cloner Template](https://github.com/JCodesMore/ai-website-cloner-template)，代码沿用 [MIT 许可](LICENSE)。

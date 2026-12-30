@@ -1,86 +1,29 @@
-name: Bug Report
-description: Report a bug or unexpected behavior
-title: "[Bug]: "
+name: 网站问题
+description: 反馈页面显示、交互、链接或本地构建问题
+title: "[Bug] "
 labels: ["bug"]
 body:
-  - type: markdown
+  - type: input
+    id: page
     attributes:
-      value: |
-        Thanks for taking the time to report a bug! Please fill out the form below so we can reproduce and fix it.
-
-  - type: textarea
-    id: description
-    attributes:
-      label: Description
-      description: A clear description of what the bug is.
-      placeholder: What happened?
-    validations:
-      required: true
-
+      label: 页面地址或区块
+      placeholder: "https://view.dawsondx.top/#resources"
   - type: textarea
     id: reproduction
     attributes:
-      label: Steps to Reproduce
-      description: Step-by-step instructions to reproduce the behavior.
-      placeholder: |
-        1. Run `/clone-website https://example.com`
-        2. Wait for agents to finish
-        3. See error in terminal...
+      label: 如何复现
+      placeholder: 在手机上打开菜单，选择「产品资源」，点击具体产品的体验链接。
     validations:
       required: true
-
-  - type: textarea
-    id: expected
-    attributes:
-      label: Expected Behavior
-      description: What did you expect to happen?
-    validations:
-      required: true
-
   - type: textarea
     id: actual
     attributes:
-      label: Actual Behavior
-      description: What actually happened? Include error messages or screenshots if possible.
+      label: 实际结果和预期结果
+      description: 可附上已遮盖隐私信息的截图或错误日志。
     validations:
       required: true
-
   - type: input
-    id: target-url
+    id: environment
     attributes:
-      label: Target URL
-      description: The website URL you were trying to clone (if applicable).
-      placeholder: https://example.com
-
-  - type: dropdown
-    id: os
-    attributes:
-      label: Operating System
-      options:
-        - macOS
-        - Windows
-        - Linux
-    validations:
-      required: true
-
-  - type: input
-    id: node-version
-    attributes:
-      label: Node.js Version
-      description: Run `node -v` to find this.
-      placeholder: v24.x.x
-    validations:
-      required: true
-
-  - type: input
-    id: claude-code-version
-    attributes:
-      label: Claude Code Version
-      description: Run `claude --version` to find this.
-      placeholder: 1.x.x
-
-  - type: textarea
-    id: additional
-    attributes:
-      label: Additional Context
-      description: Any other context, logs, or screenshots.
+      label: 使用环境
+      description: 页面问题请写设备和浏览器版本，本地开发问题请写操作系统、Node.js 和 npm 版本。

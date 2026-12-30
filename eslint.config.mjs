@@ -12,10 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Downloaded production bundles are evidence, not project source.
-    "docs/research/original-assets/**",
-    // Legacy Vite build output from the pre-Next.js site.
-    "dist/**",
+    "temp/**",
   ]),
 ]);
 

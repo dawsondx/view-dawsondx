@@ -57,7 +57,7 @@ export function PortfolioSection() {
     { scope: sectionRef },
   );
 
-  // 桌面端：作品区钉住，四张卡改为横向轨道，滚动即横移
+  // 桌面端固定作品区，随滚动横向展示作品卡片
   useGSAP(
     () => {
       const mm = gsap.matchMedia();

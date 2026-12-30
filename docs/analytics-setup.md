@@ -1,162 +1,46 @@
-# 访问统计接入说明
+# 访问统计
 
-两套能力，互相独立，都免费用、都不影响现有页面：
+两套统计独立运行。首页导出时包含 Cloudflare Web Analytics 脚本。页脚计数器默认关闭，部署静态站不会创建数据库或发布 Worker。
 
-| 能力 | 实现 | 你要做的 |
-| --- | --- | --- |
-| 后台看板（来源/国家/设备/热门页面） | Cloudflare Web Analytics | 官方脚本片段，已原样写入 `src/app/layout.tsx` |
-| 页面显示「累计访问 xxxx 次」 | Cloudflare Worker + D1 | 部署 1 个 Worker，拿 1 个 URL 填进代码 |
+## Web Analytics 看板
 
-Web Analytics 的官方脚本片段已内置在 `src/app/layout.tsx`（token 硬编码在片段里，无需配置，始终生效）；`src/data/analytics.ts` 里只剩 Worker 计数接口地址 `visitsApi`，留空时页面不显示计数，站点行为与之前一致。
+[根布局](../src/app/layout.tsx) 已嵌入 Cloudflare 提供的脚本片段。更换站点时，在 Cloudflare 控制台获取对应域名的手动安装片段，替换原片段，避免重复插入。
 
-`visitsApi` 会出现在前端产物里，属公开信息，不是密钥。
+运行 `npm run build` 后，在 `out/index.html` 中检查 `script` 标签的 `data-cf-beacon` 属性。发布后再查看浏览器网络请求和 Cloudflare 看板。构建中存在脚本只能证明页面包含该片段，浏览器拦截或网络问题仍可能影响上报。
 
----
+## 可选的页脚计数器
 
-## 一、Cloudflare Web Analytics（后台看板）
+[VisitCounter](../src/components/common/VisitCounter.tsx) 读取 [visitsApi](../src/data/analytics.ts)。空字符串会隐藏计数器并跳过请求。填写公开接口地址后，等待响应或请求失败时显示「—」。
 
-1. 登录 <https://dash.cloudflare.com/>。
-2. 左侧菜单 **Analytics & Logs → Web Analytics**。
-3. 点 **Add a site**。
-4. 输入 `view.dawsondx.top`，继续。
-5. 关键一步：选择 **Manually add a site**（不要选自动安装）。
-   - 本站托管在 GitHub Pages，流量不经过 Cloudflare 代理，所以只能手动装脚本。
-6. 复制给出的整段 JS 片段（含首尾两行注释），形如：
+[Worker](../worker/visits-worker.js) 每成功处理一次 GET 就把 D1 中的 `total` 加一，返回含数字字段 `count` 的 JSON。刷新、重复请求和接口测试都会计数。接口允许跨域访问，不能据此推算独立访客数，也不应要求它与看板数据一致。
 
-   ```html
-   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "xxxx"}'></script><!-- End Cloudflare Web Analytics -->
-   ```
+### 首次启用
 
-7. 整段原样粘到 `src/app/layout.tsx` 的 `</body>` 之前，不要改写、不要换成 `next/script` 或加 `defer`/`async`。
-   当前 token 为 `f6194082d20c498298da7b02b9dfff64`。
-
-数据延迟约 5–10 分钟出现在看板。首次部署后如果显示「No data」，先等半小时再刷新。
-
----
-
-## 二、Worker 计数器（页面显示访问量）
-
-### 前置
-
-- Node.js 已装（本项目要求 24+）。
-- 有如下任意一个终端：Git Bash / PowerShell / Windows Terminal。
-
-### 步骤
-
-全部命令在**项目根目录**执行。
-
-**1. 登录 Cloudflare**
+以下是可选的远端操作，需有对应 Cloudflare 账户的部署权限。先从仓库根目录进入 `worker/`，后续命令都在该目录执行。
 
 ```bash
+cd worker
 npx wrangler login
-```
-
-浏览器会弹出授权页，点 **Allow**。终端出现 `Successfully logged in` 即可。
-
-**2. 创建 D1 数据库**
-
-```bash
 npx wrangler d1 create view-visits
 ```
 
-输出里有一段配置，形如：
-
-```
-[[d1_databases]]
-binding = "DB"
-database_name = "view-visits"
-database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-```
-
-把其中的 `database_id` 复制，填到 `worker/wrangler.toml` 的空字符串处。
-
-**3. 建表**
+已有数据库时跳过创建。将目标数据库的 ID 填入 [wrangler.toml](../worker/wrangler.toml) 的 `database_id`，保持绑定名 `DB`。确认账户和数据库无误后，执行 [建表脚本](../worker/schema.sql) 并发布 Worker。
 
 ```bash
-cd worker
 npx wrangler d1 execute view-visits --remote --file=./schema.sql
-```
-
-出现 `Executed 2 queries` 即成功。
-
-**4. 部署 Worker**
-
-```bash
 npx wrangler deploy
 ```
 
-输出里会给出访问地址，形如：
+1. 访问部署返回的地址，检查 `count` 是否为数字。再次访问应看到数值增长。
+2. 将该地址填入 `src/data/analytics.ts` 的 `visitsApi`。前端产物公开可见，地址中不要包含凭据。
+3. 回到仓库根目录运行 `npm run check`。按 [站点发布流程](../README.md#构建与发布) 发布后，在页脚核对显示和请求结果。
 
-```
-https://view-visits.your-name.workers.dev
-```
+### 维护
 
-**5. 自测**
+修改 Worker 逻辑后，在 `worker/` 重新运行 `npx wrangler deploy`。要关闭前端计数，将 `visitsApi` 清空并重新发布静态站，已部署的 Worker 仍可被直接访问。
 
-```bash
-curl https://view-visits.your-name.workers.dev
-```
-
-返回 `{"count":1}`，再执行一次返回 `{"count":2}`，说明自增正常。
-
-**6. 填进代码**
-
-```ts
-visitsApi: "https://view-visits.your-name.workers.dev",
-```
-
-（`wrangler.toml` 里的 `database_id` 记得保存，后续更新 Worker 要靠它。）
-
----
-
-## 三、上线
+只查看总数时可在 `worker/` 执行以下查询，避免访问接口增加计数。
 
 ```bash
-git add -A
-git commit -m "feat: 接入访问统计"
-git push
-```
-
-GitHub Actions 会自动构建部署。约 2 分钟后打开 <https://view.dawsondx.top/>，拉到页脚能看到「累计访问 N 次」。
-
----
-
-## 四、日常维护
-
-**改 Worker 逻辑后重新部署**
-
-```bash
-cd worker
-npx wrangler deploy
-```
-
-**手动改数字**（比如想归零重来）
-
-```bash
-cd worker
-npx wrangler d1 execute view-visits --remote --command "UPDATE visits SET count = 0 WHERE id = 'total'"
-```
-
-**直接查当前值**
-
-```bash
-cd worker
 npx wrangler d1 execute view-visits --remote --command "SELECT count FROM visits WHERE id = 'total'"
 ```
-
----
-
-## 五、额度和边界
-
-| 项 | 免费额度 | 说明 |
-| --- | --- | --- |
-| Cloudflare Web Analytics | 不限 | 无 cookie，不收集个人信息 |
-| Workers 请求 | 10 万/天 | 个人站绰绰有余 |
-| D1 行写入 | 10 万/天 | 每次计数 1 次写 |
-| D1 存储 | 5 GB | 本表只占几 KB |
-
-**计数口径**：每次页面加载 +1，即 PV。刷新会涨；同一人多次访问会重复计。
-
-**已知限制**：`visitsApi` 是公开接口，理论上可被脚本刷量。个人作品集不值得为此加验证；若真被刷，可在 Worker 里加 Cloudflare Turnstile 或按 `cf-connecting-ip` 做冷却。
-
-**数据不互通**：Cloudflare Web Analytics 的 PV 和后端表里的数字是两套独立统计，数值不会一致（前者过滤了部分爬虫和预渲染）。

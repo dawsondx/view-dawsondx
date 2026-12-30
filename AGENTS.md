@@ -4,62 +4,22 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-# Website Reverse-Engineer Template
+# Dawson 个人作品集
 
-## What This Is
-A reusable template for reverse-engineering any website into a clean, modern Next.js codebase using AI coding agents. The Next.js + shadcn/ui + Tailwind v4 base is pre-scaffolded — just run `/clone-website <url1> [<url2> ...]`.
+本站是 view.dawsondx.top 的单页静态站。使用 Next.js 16 App Router、React 19、TypeScript、Tailwind CSS 4 和 GSAP。维护入口见仓库根目录的 `README.md`。
 
-## Tech Stack
-- **Framework:** Next.js 16 (App Router, React 19, TypeScript strict)
-- **UI:** shadcn/ui (Radix primitives, Tailwind CSS v4, `cn()` utility)
-- **Icons:** Lucide React (default — will be replaced/supplemented by extracted SVGs)
-- **Styling:** Tailwind CSS v4 with oklch design tokens
-- **Deployment:** Vercel
+## 开发与验收
 
-## Commands
-- `npm run dev` — Start dev server
-- `npm run build` — Production build
-- `npm run lint` — ESLint check
-- `npm run typecheck` — TypeScript check
-- `npm run check` — Run lint + typecheck + build
+- 使用 Node.js 24 和 npm，在仓库根目录执行 `npm ci`、`npm run dev`。
+- 交付前运行 `npm run check`，依次检查 ESLint、类型和静态构建。涉及页面时检查桌面、移动端和减少动态效果模式下的相关交互。
+- 保持 `next.config.ts` 的静态导出方式。Pages 上传 `out/`，保留 `public/CNAME` 和 `public/.nojekyll`。计数 Worker 独立部署，见 `docs/analytics-setup.md`。
 
-## Code Style
-- TypeScript strict mode, no `any`
-- Named exports, PascalCase components, camelCase utils
-- Tailwind utility classes, no inline styles
-- 2-space indentation
-- Responsive: mobile-first
+## 修改边界
 
-## Design Principles
-- **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
-- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
-- **Real content** — use actual text and assets from the target site, not placeholders
-- **Beauty-first** — every pixel matters
-
-## Project Structure
-```
-src/
-  app/              # Next.js routes
-  components/       # React components
-    ui/             # shadcn/ui primitives
-    icons.tsx       # Extracted SVG icons as React components
-  lib/
-    utils.ts        # cn() utility (shadcn)
-  types/            # TypeScript interfaces
-  hooks/            # Custom React hooks
-public/
-  images/           # Downloaded images from target site
-  videos/           # Downloaded videos from target site
-  seo/              # Favicons, OG images, webmanifest
-docs/
-  research/         # Inspection output (design tokens, components, layout)
-  design-references/ # Screenshots and visual references
-scripts/            # Asset download scripts
-```
-
-## MOST IMPORTANT NOTES
-- When launching Claude Code agent teams, ALWAYS have each teammate work in their own worktree branch and merge everyone's work at the end, resolving any merge conflicts smartly since you are basically serving the orchestrator role and have full context to our goals, work given, work achieved, and desired outcomes.
-- After editing `AGENTS.md`, run `bash scripts/sync-agent-rules.sh` to regenerate platform-specific instruction files.
-- After editing `.claude/skills/clone-website/SKILL.md`, run `node scripts/sync-skills.mjs` to regenerate the skill for all platforms.
-
-@docs/research/INSPECTION_GUIDE.md
+- 页面结构以 `src/app/page.tsx` 为准。调整区块顺序或类名时，同步核对导航锚点和 `src/components/common/SiteMotion.tsx` 的 `TINT_SEQUENCE`。
+- 站点文案和链接优先维护 `src/data/personal.ts`。变更身份时核对首屏、页脚、页面元数据和分享图。项目描述里提到的技术栈只属于对应产品。
+- TypeScript 严格模式，禁用 `any`。组件用 PascalCase 和具名导出，框架约定的默认导出除外。工具函数用 camelCase，缩进两空格。
+- 遵循现有组件类名和 `src/app/globals.css`，可用 Tailwind 工具类，避免内联样式。保留键盘访问、移动端适配和减少动态效果支持。
+- `public/` 只放需要公开发布的文件。临时材料放忽略的 `temp/`，不提交依赖、构建产物或密钥。
+- 若使用 Claude Code 团队，每人使用独立工作树和分支，由主任务统一合并并处理冲突。
+- 修改本文件后运行 `bash scripts/sync-agent-rules.sh`，一并更新生成的规则。Windows 可用 Git Bash。
